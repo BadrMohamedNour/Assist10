@@ -1,0 +1,32 @@
+@use "@/styles/_variables" as *;
+@use "@/styles/_mixins" as *;
+
+.locationPermission :global {
+  max-width: 304px;
+  margin: 180px auto;
+  text-align: center;
+
+  .icon {
+    margin-bottom: 28px;
+  }
+
+  p {
+    font-size: 16px;
+    font-weight: 500;
+    margin-bottom: 36px;
+  }
+
+  button {
+    width: 100%;
+
+    @include dark-global {
+      background: #1a1a20;
+      color: #fff;
+
+      &:hover {
+        background: #fff !important;
+        color: #1a1a20 !important;
+      }
+    }
+  }
+}

@@ -1,0 +1,54 @@
+@use "@/styles/_variables" as *;
+@use "@/styles/_mixins" as *;
+
+.buttonS1 {
+  font-weight: 500;
+  padding: 4px 12px;
+  background: #fff;
+  border: 1.5px solid #d1d1db;
+  border-radius: 8px;
+  box-shadow: 0px 1px 2px 0px #1212170d;
+
+  @include dark-global {
+    background: transparent;
+    color: #fff;
+    border-color: #ffffff33;
+  }
+}
+
+.buttonS2 {
+  height: 50px;
+  width: 124px;
+  background: $color-bg-second;
+  margin: 0 auto;
+  font-weight: 500;
+  border-radius: 360px;
+  color: #fff;
+  border-color: transparent;
+
+  &:hover {
+    color: $c-f-p !important;
+    border-color: $color-bg-second !important;
+  }
+
+  &.prev {
+    background: transparent !important;
+    color: $c-f-p !important;
+    border-color: $color-bg-second !important;
+  }
+
+  @include dark-global {
+    background: #fff;
+    color: $c-fth;
+
+    &:hover {
+      color: #fff !important;
+      background: $color-bg-second !important;
+    }
+
+    &.prev {
+      background: transparent !important;
+      color: $c-f-p !important;
+    }
+  }
+}

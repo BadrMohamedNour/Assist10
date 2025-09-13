@@ -1,0 +1,44 @@
+@use "@/styles/_variables" as *;
+@use "@/styles/_mixins" as *;
+
+.contactUsComponent :global {
+  min-height: 100vh;
+  background-image: url("/images/bg.jpg");
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 48px;
+  padding: 16px;
+
+  .logo {
+    text-align: center;
+  }
+
+  .formS1 {
+    .ant-form-item:first-of-type {
+      margin-bottom: 48px;
+    }
+
+    .ant-form-item:last-of-type {
+      margin-bottom: 8px;
+    }
+
+    button {
+      margin-top: 48px;
+      max-width: 100%;
+    }
+
+    @include dark-global {
+      input,
+      textarea {
+        border-color: #3c3c3c;
+
+        &::placeholder {
+          color: #a5a5a5;
+        }
+      }
+    }
+  }
+}

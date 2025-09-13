@@ -1,0 +1,144 @@
+@use "@/styles/_variables" as *;
+@use "@/styles/_mixins" as *;
+
+.profileComponent :global {
+  .imagePicker {
+    text-align: center;
+  }
+
+  label {
+    flex-direction: row-reverse;
+
+    &::after {
+      display: none;
+    }
+  }
+
+  .iti {
+    width: 100%;
+
+    .iti__arrow {
+      display: none;
+    }
+
+    .iti__selected-country-primary {
+      border-radius: 8px 0px 0px 8px;
+      &:hover {
+        background-color: transparent !important;
+      }
+    }
+
+    .iti__dropdown-content {
+      left: 0;
+      min-height: 250px;
+      width: 350px !important;
+      border-radius: 16px;
+      border: none;
+      box-shadow: none;
+      padding: 16px;
+      box-shadow: 0px 2px 4px 0px #1212170a;
+      position: relative;
+
+      &::before {
+        content: "Select country";
+        display: block;
+        font-size: 16px;
+        font-weight: 500;
+        margin-bottom: 16px;
+      }
+
+      &::after {
+        content: "";
+        display: block;
+        height: 14px;
+        width: 14px;
+        background-image: url("/icons/searchIconsS2.svg");
+        background-repeat: no-repeat;
+        background-size: contain;
+        position: absolute;
+        top: 68px;
+        right: 30px;
+      }
+
+      input {
+        height: 35px;
+        border: 1px solid #d1d1db;
+        border-radius: 24px;
+        padding: 12px 16px;
+        color: #6c6c89;
+        margin-bottom: 8px;
+        box-shadow: none;
+        padding-inline-start: 38px;
+
+        &:focus {
+          outline: none;
+        }
+      }
+
+      .iti__country-name {
+        font-weight: 500;
+      }
+
+      .iti__dial-code {
+        flex: 1;
+        text-align: end;
+        font-weight: 500;
+        color: $c-f-p;
+      }
+
+      .iti__a11y-text {
+        display: block;
+        height: auto;
+        width: 100%;
+        margin-top: 50px;
+        clip: auto;
+        font-size: 12px;
+        color: $c-f-s;
+        text-align: center;
+
+        &::before {
+          content: "";
+          display: none;
+          height: 32px;
+          width: 32px;
+          margin: 0 auto 14px;
+          background-image: url("/icons/noSubscriptions.svg");
+          background-size: contain;
+          background-repeat: no-repeat;
+        }
+
+        &:not(:empty) {
+          &::before {
+            display: block;
+          }
+        }
+      }
+
+      &:lang(ar) {
+        &::before {
+          content: "اختار الدولة";
+        }
+      }
+    }
+  }
+
+  @include dark-global {
+    .iti .iti__dropdown-content {
+      background: #16161a;
+      color: #fff;
+
+      .iti__dial-code {
+        color: #fff;
+      }
+
+      input {
+        color: #fff;
+        background: #252525;
+      }
+    }
+
+    .ant-picker-clear {
+      filter: invert(1);
+    }
+  }
+}

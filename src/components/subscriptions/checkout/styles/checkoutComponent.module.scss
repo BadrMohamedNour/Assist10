@@ -1,0 +1,244 @@
+@use "@/styles/_variables" as *;
+@use "@/styles/_mixins" as *;
+
+.checkoutComponent :global {
+  padding-top: 50px;
+  background: #f7f7f8;
+
+  .pageHead {
+    h1 {
+      font-size: 40px;
+      font-weight: 700;
+      margin-bottom: 32px;
+    }
+
+    h2 {
+      font-size: 20px;
+      font-weight: 600;
+      text-align: center;
+    }
+  }
+
+  .card {
+    background: #fff;
+    border: $b-p;
+    border-radius: 24px;
+    padding: 24px;
+  }
+
+  .plan {
+    .planHead {
+      display: flex;
+      gap: 14px;
+      margin-bottom: 18px;
+
+      h3 {
+        font-size: 16px;
+        font-weight: 700;
+        margin-bottom: 6px;
+      }
+
+      span {
+        font-size: 16px;
+        color: $c-f-s;
+      }
+    }
+
+    .price {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: $c-fth;
+
+      span {
+        &:first-of-type {
+          font-size: 16px;
+          font-weight: 700;
+        }
+
+        &:last-of-type {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          height: 24px;
+          width: 60px;
+          background: linear-gradient(180deg, #3ee989 0%, #13ae57 100%);
+          border-radius: 50px;
+          font-size: 12px;
+          font-weight: 700;
+          color: #fff;
+        }
+      }
+    }
+
+    .features {
+      margin-top: 24px;
+
+      h5 {
+        font-size: 14px;
+        font-weight: 700;
+      }
+
+      ul {
+        margin-top: 16px;
+
+        li {
+          display: flex;
+          align-items: center;
+          gap: 6px;
+
+          &:not(:last-of-type) {
+            margin-bottom: 12px;
+          }
+
+          .icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            height: 20px;
+            width: 20px;
+            background: $color-bg-second;
+          }
+        }
+      }
+    }
+  }
+
+  form {
+    label:not(.ant-checkbox-wrapper) {
+      display: inline-block;
+      margin-bottom: 8px;
+      font-weight: 500;
+
+      span {
+        font-weight: 400;
+        color: $c-f-s;
+      }
+    }
+
+    .ant-select,
+    .ant-input-outlined {
+      height: 40px;
+      border-radius: 8px;
+      background: transparent;
+    }
+
+    .ant-input-outlined {
+      &.ant-input-status-success {
+        border-color: #2dca72;
+      }
+    }
+
+    .code {
+      margin-bottom: 24px;
+
+      .ant-form-item {
+        margin-bottom: 0;
+      }
+
+      .status {
+        display: block;
+        margin-top: 8px;
+        color: #2dca72;
+
+        &.error {
+          color: #f3164e;
+        }
+      }
+
+      button {
+        display: flex;
+        align-items: center;
+        height: 40px;
+        border-radius: 8px;
+      }
+    }
+
+    .discount {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: #e0ffed;
+      padding: 6px 12px;
+      margin-bottom: 24px;
+      border-radius: 6px;
+      font-weight: 500;
+
+      span {
+        &:nth-of-type(2) {
+          font-size: 16px;
+          font-weight: 600;
+        }
+
+        &:last-of-type {
+          font-size: 12px;
+        }
+      }
+    }
+
+    .actions {
+      button {
+        width: 100%;
+      }
+    }
+  }
+
+  @include dark-global {
+    background: #000;
+
+    .pageHead h2 {
+      color: #808080;
+    }
+
+    .card {
+      background: #252525;
+    }
+
+    .plan {
+      .planHead span {
+        color: #ffffff80;
+      }
+
+      .price {
+        color: #fff;
+      }
+    }
+
+    form {
+      label {
+        color: #fff;
+
+        &:not(.ant-checkbox-wrapper) {
+          span {
+            color: #808080;
+          }
+        }
+
+        .ant-checkbox-inner {
+          background: transparent;
+          border: 1.5px solid #ffffff4d;
+        }
+      }
+
+      .ant-input-outlined,
+      .ant-select-selector {
+        background: #1b1b1b;
+        color: #fff;
+
+        .ant-select-selection-placeholder,
+        input::placeholder {
+          color: #808080;
+        }
+      }
+
+      .actions button {
+        &:disabled {
+          background: #363636;
+          color: #6e6e6e;
+          border: none;
+        }
+      }
+    }
+  }
+}

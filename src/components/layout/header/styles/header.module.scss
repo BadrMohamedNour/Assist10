@@ -1,0 +1,297 @@
+@use "@/styles/_variables" as *;
+@use "@/styles/_mixins" as *;
+
+.header :global {
+  height: 82px;
+  width: 100%;
+  background: #fff;
+  border-bottom: $b-p;
+  padding: 0px 50px;
+  position: fixed;
+  z-index: 100;
+
+  .content {
+    height: 100%;
+    max-width: 1240px;
+    margin: 0 auto;
+
+    .menuBtn {
+      display: flex;
+    }
+
+    .logoLangSubs {
+      gap: 16px;
+
+      .logo a {
+        width: 100px;
+        display: flex;
+
+        img {
+          height: 100%;
+          width: 100%;
+        }
+      }
+
+      .subscriptions {
+        margin-inline-start: 60px;
+
+        a {
+          height: 40px;
+          width: 140px;
+          justify-content: center;
+          gap: 8px;
+          background: $c-fth;
+          border-radius: 360px;
+          font-weight: 500;
+          color: #fff;
+
+          .icon {
+            display: flex;
+            position: relative;
+          }
+
+          &:lang(ar) {
+            width: 120px;
+          }
+        }
+      }
+    }
+
+    .links {
+      gap: 26px;
+
+      li {
+        position: relative;
+
+        a {
+          font-size: 16px;
+          font-weight: 500;
+          color: $c-f-s;
+          position: relative;
+          transition: all 0.3s ease-out;
+
+          &:hover {
+            color: $c-f-p;
+          }
+
+          &.active {
+            color: $c-f-p;
+
+            &::after {
+              position: absolute;
+              content: "";
+              display: block;
+              height: 6px;
+              width: 6px;
+              background: $c-f-p;
+              border-radius: 50%;
+              left: calc(50% - 3px);
+              bottom: -10px;
+            }
+          }
+        }
+
+        &:last-of-type {
+          a {
+            gap: 8px;
+            color: #7047eb;
+          }
+        }
+      }
+    }
+
+    .count {
+      position: absolute;
+      top: -7px;
+      left: -10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 16px;
+      width: 16px;
+      background: $c-p;
+      font-size: 10px;
+      font-weight: 500;
+      color: #fff;
+      border-radius: 50%;
+
+      &:lang(ar) {
+        left: auto;
+        right: -10px;
+      }
+    }
+
+    .actions {
+      gap: 16px;
+
+      .profile {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: 50px;
+        width: 50px;
+        background: $color-bg-primary;
+        border: $b-p;
+        border-radius: 50%;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .langDropdown {
+        gap: 8px;
+        cursor: pointer;
+      }
+    }
+  }
+
+  @include large {
+    padding: 16px 70px;
+  }
+
+  @include medium {
+    .content {
+      .logoLangSubs,
+      .actions {
+        gap: 8px;
+      }
+    }
+  }
+
+  @include dark-global {
+    background: #252525;
+    border-bottom: 1px solid #ffffff33;
+
+    .content {
+      .menuBtn img {
+        filter: invert(1);
+      }
+
+      .langDropdown {
+        img {
+          filter: invert(1);
+        }
+      }
+
+      .logoLangSubs .subscriptions a {
+        background: #000;
+      }
+
+      .links li {
+        a {
+          color: #808080;
+
+          &.active,
+          &:hover {
+            color: #fff;
+
+            &::after {
+              background: #fff;
+            }
+          }
+        }
+
+        &:last-of-type {
+          a {
+            color: #fff;
+
+            img {
+              filter: brightness(0) invert(1);
+            }
+          }
+        }
+      }
+
+      .actions {
+        .profile {
+          background: #ffffff1a;
+          border: 1px solid #ffffff33;
+
+          &.avatar img {
+            filter: invert(1);
+          }
+        }
+      }
+    }
+  }
+}
+
+.mainDrawer :global {
+  gap: 56px;
+  padding: 0px 50px 0px 48px;
+
+  .links li {
+    padding: 16px 0px;
+    border-bottom: 1px solid $c-f;
+
+    a {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      font-size: 16px;
+      font-weight: 500;
+    }
+  }
+
+  button {
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    justify-content: flex-start;
+    padding: 0;
+    gap: 16px;
+    font-weight: 500;
+    color: #d50b3e;
+
+    .icon {
+      display: inline-block;
+      height: 15px;
+      width: 15px;
+      background-image: url("/icons/logout.svg");
+      background-size: contain;
+    }
+  }
+
+  .social {
+    gap: 16px;
+
+    li a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 50px;
+      width: 50px;
+      border-radius: 50%;
+      box-shadow: 0px 1px 4px 0px rgba(12, 12, 13, 0.05);
+    }
+  }
+
+  @include dark-global {
+    .links li {
+      &:not(.subscriptions) {
+        img {
+          filter: brightness(0) invert(1);
+        }
+      }
+
+      a {
+        color: #fff;
+      }
+    }
+
+    button {
+      color: #f53d6b;
+
+      .icon {
+        background-image: url("/icons/logout-dark.svg");
+      }
+    }
+
+    .social li a {
+      background: rgba(41, 41, 41, 1);
+
+      img {
+        filter: invert(1);
+      }
+    }
+  }
+}

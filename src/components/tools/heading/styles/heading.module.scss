@@ -1,0 +1,16 @@
+@use "@/styles/_mixins" as *;
+
+.heading :global {
+  margin-bottom: 16px;
+
+  h2 {
+    font-size: 24px;
+    font-weight: 700;
+  }
+
+  @include dark-global {
+    h2 {
+      color: #fff;
+    }
+  }
+}

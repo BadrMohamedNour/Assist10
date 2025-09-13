@@ -1,0 +1,116 @@
+@use "@/styles/_variables" as *;
+@use "@/styles/_mixins" as *;
+
+.coupon :global {
+  height: 380px;
+  display: block;
+  position: relative;
+  z-index: 1;
+  border-radius: 13.56px;
+  overflow: hidden;
+  border: $b-p;
+
+  .couponHead {
+    width: 100%;
+    position: absolute;
+    z-index: 10;
+    padding: 14px;
+
+    .time {
+      height: 35px;
+      background: #fff;
+      border-radius: 84.77px;
+      padding: 0px 8.3px;
+      font-weight: 500;
+    }
+
+    .isFav {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 40px;
+      width: 40px;
+      border-radius: 50%;
+      background: #fff;
+      position: relative;
+      z-index: 2;
+    }
+  }
+
+  .img {
+    position: relative;
+    height: 250px;
+    width: 100%;
+  }
+
+  .info {
+    gap: 8px;
+    padding: 8px 16px;
+
+    h3 {
+      font-size: 16px;
+      font-weight: 500;
+      margin-bottom: 0;
+    }
+
+    .providerLogo {
+      display: block;
+      height: 35px;
+      width: 35px;
+      border-radius: 50%;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .price {
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    .oldPrice {
+      color: $c-f-s;
+      text-decoration: line-through;
+    }
+
+    .discount {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 35px;
+      width: 65px;
+      background: $c-p;
+      font-weight: 500;
+      color: #fff;
+      border-radius: 84.77px;
+      overflow: hidden;
+    }
+
+    .time {
+      gap: 6px;
+      font-weight: 500;
+    }
+  }
+
+  @include dark-global {
+    background: #16161a;
+    color: #fff;
+    border: 1.7px solid #ffffff1a;
+
+    .time,
+    .isFav {
+      background: rgba(37, 37, 37, 1);
+
+      img {
+        filter: brightness(0) invert(1);
+      }
+    }
+
+    .price {
+      color: #fff;
+    }
+
+    .oldPrice {
+      color: #8b8b8d;
+    }
+  }
+}

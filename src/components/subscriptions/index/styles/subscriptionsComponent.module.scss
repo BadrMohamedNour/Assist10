@@ -1,0 +1,211 @@
+@use "@/styles/_variables" as *;
+@use "@/styles/_mixins" as *;
+
+.subscriptionComponent :global {
+  padding-top: 20px;
+  background: #f7f7f8;
+
+  .pageHead {
+    margin-bottom: 48px;
+
+    h1 {
+      font-size: 40px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    p {
+      max-width: 400px;
+      margin: 0 auto;
+      font-size: 16px;
+      text-align: center;
+    }
+  }
+
+  .cardS1 > div:has(.plan) {
+    padding: 36px 16px;
+  }
+
+  .details {
+    max-width: 610px;
+    margin: 0 auto;
+    background: #fff;
+    padding: 24px;
+    border-radius: 14px;
+
+    h2 {
+      font-size: 18px;
+      font-weight: 800;
+      margin-bottom: 16px;
+    }
+
+    .basic {
+      margin-bottom: 24px;
+
+      li {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+
+        span {
+          &:first-of-type {
+            color: #3f3f50;
+          }
+
+          &.inActive {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 50px;
+            background: #fff1f2;
+            font-weight: 500;
+            color: $c-p;
+          }
+        }
+
+        &:not(:last-of-type) {
+          margin-bottom: 10px;
+
+          span {
+            &:last-of-type {
+              font-size: 16px;
+              font-weight: 700;
+            }
+          }
+        }
+      }
+    }
+
+    button {
+      width: 100%;
+      margin-bottom: 24px;
+
+      &:disabled {
+        background: #d3d3d3;
+        color: #fff;
+      }
+    }
+
+    .payments {
+      display: none;
+
+      h3 {
+        font-size: 18px;
+        font-weight: 600;
+        margin-bottom: 16px;
+      }
+
+      ul {
+        margin-bottom: 28px;
+
+        li {
+          background: $color-bg-primary;
+          padding: 12px;
+          border: $b-p;
+          border-radius: 8px;
+
+          &:not(:last-of-type) {
+            margin-bottom: 6px;
+          }
+
+          &.active {
+            border-color: #2dca72;
+          }
+
+          .price {
+            font-weight: 600;
+          }
+
+          .type {
+            gap: 10px;
+            margin-top: 8px;
+            font-size: 12px;
+
+            span {
+              &:first-of-type {
+                color: #3f3f50;
+              }
+
+              &:last-of-type {
+                font-weight: 600;
+              }
+            }
+          }
+        }
+      }
+
+      &.open {
+        display: block;
+      }
+    }
+
+    .paymentsBtn {
+      font-weight: 500;
+      justify-content: center;
+
+      img {
+        transition: all 0.3s ease-out;
+      }
+
+      &.open {
+        img {
+          transform: rotate(180deg);
+        }
+      }
+    }
+  }
+
+  .noSubscriptions {
+    height: 50vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    .icon {
+      margin-bottom: 30px;
+    }
+
+    p {
+      font-size: 18px;
+      color: $c-f-s;
+    }
+  }
+
+  @include dark-global {
+    background: #000;
+
+    .pageHead p {
+      color: #808080;
+    }
+
+    .details {
+      background: #252525;
+
+      .basic li span {
+        &:first-of-type {
+          color: #ffffffcc;
+        }
+      }
+
+      .payments ul li span {
+        &:first-of-type {
+          color: #ffffffcc;
+        }
+      }
+    }
+
+    .paymentsBtn {
+      color: #fff;
+    }
+
+    .noSubscriptions {
+      img {
+        filter: grayscale(1) invert(0);
+      }
+
+      p {
+        color: #ffffff80;
+      }
+    }
+  }
+}

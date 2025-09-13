@@ -1,0 +1,224 @@
+@use "@/styles/_variables" as *;
+@use "@/styles/_mixins" as *;
+
+.newsfilterForm :global {
+  padding: 0px 100px 0px 16px;
+
+  .ant-form-item-label {
+    font-weight: 500;
+    padding: 0;
+    margin-bottom: 14px;
+  }
+
+  .continent {
+    max-width: 90%;
+
+    .ant-radio-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+
+      label {
+        height: 32px;
+        width: 94px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: $b-s;
+        border-radius: 8px;
+        font-weight: 500;
+
+        &:hover {
+          color: $c-f-p;
+        }
+
+        &::before {
+          display: none;
+        }
+
+        &.ant-radio-button-wrapper-checked {
+          border-color: $c-p;
+          color: $c-f-p;
+        }
+      }
+    }
+  }
+
+  .ant-collapse {
+    width: 90%;
+    background: transparent;
+
+    .ant-collapse-item {
+      border: none;
+      margin-bottom: 14px;
+
+      .ant-collapse-header {
+        background: $color-bg-primary;
+        border: $b-p;
+        border-radius: 8px;
+        padding: 10px 16px;
+        font-weight: 500;
+
+        .ant-collapse-arrow {
+          margin-top: 1px;
+          transform: rotate(0deg);
+
+          &.rotate {
+            transition: all 0.3s;
+            transform: rotate(180deg);
+          }
+        }
+
+        small {
+          color: #55556d;
+        }
+      }
+
+      .ant-collapse-content-box {
+        padding: 8px 0px;
+
+        .searchBox {
+          height: 35px;
+          border: $b-s;
+          border-radius: 24px;
+          padding: 0px 16px;
+
+          input {
+            flex: 1;
+            border: none;
+            outline: none;
+            background: transparent;
+
+            &::placeholder {
+              font-size: 12px;
+              color: $c-f-s;
+            }
+          }
+        }
+
+        .flexCenter {
+          gap: 8px;
+        }
+
+        .radioGroup {
+          max-height: 150px;
+          overflow-y: auto;
+          padding: 8px 0px;
+          gap: 12px;
+          font-weight: 500;
+
+          .ant-radio-wrapper {
+            margin-bottom: 14px;
+
+            .ant-radio-inner {
+              border: $b-p;
+            }
+
+            .ant-radio-checked {
+              .ant-radio-inner {
+                background: $c-f-p;
+              }
+            }
+
+            .avatar {
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              overflow: hidden;
+              height: 26px;
+              width: 26px;
+              border-radius: 50%;
+              border: 0.5px solid $c-s;
+            }
+          }
+        }
+      }
+
+      &.ant-collapse-item-active {
+        .ant-collapse-header {
+          border-width: 1.5px;
+          border-color: $c-f-p;
+        }
+      }
+    }
+  }
+
+  .actions {
+    margin-top: 48px;
+
+    button {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 50px;
+      width: 198px;
+      border-radius: 360px;
+      background: $c-fth;
+      font-weight: 500;
+      color: #fff;
+
+      &.clear {
+        background: transparent;
+        color: $c-f-p;
+        border: $b-p;
+      }
+    }
+  }
+
+  @include dark-global {
+    .continent label {
+      background: transparent;
+      color: #fff !important;
+      border-color: #ffffff1a;
+
+      &.ant-radio-button-wrapper-checked {
+        border-color: #fff;
+      }
+    }
+
+    .ant-collapse .ant-collapse-item {
+      .ant-collapse-header {
+        color: #7d7d7d;
+
+        small {
+          color: #ffffffcc;
+        }
+      }
+
+      &.ant-collapse-item-active .ant-collapse-header {
+        border: 1px solid #fff;
+      }
+
+      .ant-collapse-content-box {
+        color: #fff;
+
+        .searchBox {
+          background: #252525;
+
+          img {
+            filter: brightness(0) invert(1);
+          }
+
+          input,
+          input::placeholder {
+            color: #fff;
+          }
+        }
+
+        .radioGroup .ant-radio-wrapper {
+          color: #fff;
+
+          .ant-radio-inner {
+            background-color: transparent;
+            border: 1.5px solid #ffffff4d;
+          }
+        }
+      }
+    }
+
+    button.clear {
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+  }
+}

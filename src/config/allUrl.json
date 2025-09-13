@@ -1,0 +1,5 @@
+{
+  "apiUrl": "https://dashboard.assist-10.com/api/v1",
+  "apiFilterUrl": "https://api.sportmonks.com",
+  "imagesUrl": ["dashboard.assist-10.com", "cdn.sportmonks.com"]
+}

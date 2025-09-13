@@ -1,0 +1,86 @@
+@use "@/styles/_variables" as *;
+@use "@/styles/_mixins" as *;
+
+.couponsComponent :global {
+  .pageHead {
+    margin-bottom: 54px;
+
+    h1 {
+      margin-bottom: 24px;
+    }
+
+    .searchBoxFilter {
+      justify-content: center;
+      gap: 16px;
+
+      .searchBox {
+        height: 48px;
+        width: 546px;
+        border: $b-p;
+        border-radius: 24px;
+        padding: 0px 16px;
+
+        input {
+          height: 100%;
+          flex: 1;
+          border: none;
+          outline: none;
+          font-family: $f-ar;
+          background: transparent;
+
+          &::placeholder {
+            font-size: 12px;
+            color: $c-f-s;
+          }
+        }
+      }
+
+      .radiusBtn {
+        position: relative;
+
+        span {
+          position: absolute;
+          top: 10px;
+          right: 10px;
+          height: 6px;
+          width: 6px;
+          background: $c-p;
+          border: 1px solid #fff;
+          border-radius: 50%;
+        }
+      }
+    }
+  }
+
+  h2 {
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 20px;
+  }
+
+  @include dark-global {
+    .searchBox {
+      background: #16161a;
+
+      input {
+        color: #fff;
+      }
+
+      img {
+        filter: grayscale(1);
+      }
+    }
+
+    .radiusBtn {
+      background: #252525;
+
+      img {
+        filter: invert(1);
+      }
+
+      span {
+        border: 1px solid #252525 !important;
+      }
+    }
+  }
+}

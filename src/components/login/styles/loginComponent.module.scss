@@ -1,0 +1,70 @@
+@use "@/styles/_variables" as *;
+@use "@/styles/_mixins" as *;
+
+.loginComponent :global {
+  .login {
+    height: 100%;
+    padding: 32px 100px;
+
+    .logo {
+      font-size: 18px;
+      font-weight: 600;
+    }
+
+    .form {
+      flex: 1;
+      align-items: center;
+      justify-content: center;
+      gap: 48px;
+
+      h1 {
+        font-size: 24px;
+        font-weight: 700;
+      }
+
+      button {
+        height: 60px;
+        width: 385px;
+        max-width: 100%;
+        padding: 18px 32px;
+        border-radius: 60px;
+        background: $c-f;
+        font-weight: 500;
+      }
+    }
+
+    @include large {
+      padding: 32px;
+    }
+
+    @include extraSmall {
+      height: 100vh;
+    }
+
+    @include dark-global {
+      .logo span {
+        color: #fff;
+      }
+
+      button {
+        color: #939393;
+      }
+    }
+  }
+
+  .banner {
+    min-height: 100vh;
+    background: url("/images/loginBanner.png");
+    background-size: 100% 100%;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+
+    p {
+      font-size: 20px;
+      font-weight: 700;
+      text-align: center;
+      color: #fff;
+    }
+  }
+}

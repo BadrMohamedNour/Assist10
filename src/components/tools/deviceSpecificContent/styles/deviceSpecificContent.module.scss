@@ -1,0 +1,121 @@
+@use "@/styles/_variables" as *;
+@use "@/styles/_mixins" as *;
+
+.deviceSpecificContent :global {
+  padding: 36px 0px;
+  border-radius: 20px;
+
+  .head {
+    text-align: center;
+    padding: 0px 36px;
+
+    a {
+      width: fit-content;
+      display: flex !important;
+      margin: 0;
+      margin-inline-start: auto;
+      margin-bottom: 32px;
+    }
+  }
+
+  section {
+    background-image: url("/images/deviceSpecificContentBgLight.jpg");
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    padding: 128px 36px;
+
+    h1,
+    h2 {
+      font-size: 15px;
+      font-weight: 500;
+      line-height: 16px;
+      color: #000;
+      margin-bottom: 14px;
+    }
+
+    p,
+    ul:not(.stores) li {
+      font-size: 10px;
+      font-weight: 500;
+      line-height: 16px;
+      color: #606060;
+      margin-bottom: 22px;
+    }
+
+    ul:not(.stores) li {
+      display: flex;
+      gap: 5px;
+      margin-bottom: 5px;
+
+      &::before {
+        flex-shrink: 0;
+        display: inline-block;
+        content: "";
+        height: 4px;
+        width: 4px;
+        background: $c-p;
+        border-radius: 50%;
+        margin-top: 6px;
+      }
+    }
+
+    h2 {
+      text-align: center;
+      color: $c-p;
+      margin-bottom: 20px;
+    }
+
+    .stores {
+      justify-content: center;
+    }
+
+    .img {
+      img {
+        height: 100%;
+      }
+    }
+  }
+
+  .copyright {
+    span {
+      display: block;
+      text-align: center;
+      font-size: 10px;
+      line-height: 18px;
+      font-weight: 500;
+      color: #7a7a7a;
+    }
+  }
+
+  @include extraSmall {
+    .head {
+      padding: 0px 18px;
+    }
+
+    section {
+      padding: 36px;
+    }
+  }
+
+  @include dark-global {
+    background: #000;
+
+    .head a {
+      color: #fff;
+    }
+
+    section {
+      background-image: url("/images/deviceSpecificContentBgDark.png");
+
+      h1,
+      p {
+        color: #fff;
+      }
+
+      ul li {
+        color: #8c8c8c;
+      }
+    }
+  }
+}

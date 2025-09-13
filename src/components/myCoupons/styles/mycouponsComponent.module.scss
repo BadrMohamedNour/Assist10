@@ -1,0 +1,101 @@
+@use "@/styles/_variables" as *;
+@use "@/styles/_mixins" as *;
+
+.myCouponsComponent :global {
+  .pageHead {
+    margin-bottom: 54px;
+
+    h1 {
+      margin-bottom: 24px;
+    }
+  }
+
+  .ant-tabs-nav {
+    margin-bottom: 48px;
+
+    .ant-tabs-ink-bar {
+      display: none;
+    }
+
+    .ant-tabs-nav-list {
+      gap: 24px;
+
+      .ant-tabs-tab {
+        margin: 0;
+
+        .ant-tabs-tab-btn {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          height: 44px;
+          width: 180px;
+          border: $b-s;
+          border-radius: 70px;
+          color: $c-f-s;
+        }
+
+        &.ant-tabs-tab-active {
+          .ant-tabs-tab-btn {
+            color: $c-f-p;
+            border-color: $c-p;
+          }
+        }
+      }
+    }
+  }
+
+  h2 {
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 20px;
+  }
+
+  .noCoupons {
+    height: 50vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    .icon {
+      margin-bottom: 54px;
+    }
+
+    p {
+      font-size: 16px;
+      color: $c-f-s;
+    }
+
+    button {
+      margin-top: 38px;
+      width: 200px;
+    }
+  }
+
+  @include dark-global {
+    h2 {
+      color: #fff;
+    }
+
+    .ant-tabs-nav .ant-tabs-nav-list .ant-tabs-tab {
+      .ant-tabs-tab-btn {
+        color: #8b8b8d;
+      }
+
+      &.ant-tabs-tab-active .ant-tabs-tab-btn {
+        color: #fff;
+      }
+    }
+
+    .noCoupons {
+      p {
+        color: #8b8b8d;
+      }
+
+      button {
+        background: #fff;
+        color: rgba(26, 26, 32, 1);
+      }
+    }
+  }
+}

@@ -1,0 +1,234 @@
+@use "@/styles/_variables" as *;
+@use "@/styles/_mixins" as *;
+
+.voteComponent :global {
+  .headPage {
+    margin: 24px 0px 50px;
+
+    h1 {
+      font-size: 40px;
+      font-weight: 700;
+      text-align: center;
+    }
+  }
+
+  .container {
+    padding-bottom: 50px;
+  }
+
+  .voteDetials {
+    gap: 50px;
+
+    h2 {
+      font-size: 40px;
+      font-weight: 700;
+      margin-bottom: 32px;
+    }
+
+    p {
+      font-size: 18px;
+      font-weight: 500;
+      color: $c-f-s;
+    }
+
+    .boxes {
+      .box {
+        background: #f7f7f8;
+        padding: 32px;
+        border-radius: 24px;
+
+        h3 {
+          font-size: 24px;
+          font-weight: 700;
+          margin-bottom: 24px;
+        }
+
+        ul li {
+          font-size: 16px;
+          font-weight: 500;
+          list-style: disc;
+          list-style-position: inside;
+
+          &:not(:last-of-type) {
+            margin-bottom: 10px;
+          }
+        }
+      }
+    }
+
+    .race {
+      height: 482px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 24px;
+      overflow: hidden;
+
+      .bg {
+        height: 100%;
+        width: 100%;
+        position: absolute;
+        z-index: 1;
+
+        .img {
+          height: 100%;
+          position: relative;
+
+          img {
+            object-fit: cover;
+          }
+        }
+      }
+
+      .content {
+        z-index: 2;
+        color: #fff;
+        gap: 48px;
+
+        h4 {
+          font-size: 36px;
+          font-weight: 600;
+          text-align: center;
+        }
+
+        ul {
+          width: 816px;
+          background: #00000033;
+          backdrop-filter: blur(15.29px);
+          border: 1.09px solid #ffffff26;
+          border-radius: 22px;
+          padding: 28px 40px;
+
+          li {
+            &:not(:last-of-type) {
+              margin-bottom: 20px;
+            }
+
+            span {
+              flex: 1;
+              &:first-of-type {
+                font-size: 24px;
+                font-weight: 600;
+              }
+
+              &:last-of-type {
+                font-size: 21px;
+                font-weight: 500;
+              }
+            }
+          }
+        }
+
+        button {
+          height: 50px;
+          width: 260px;
+          justify-content: center;
+          background: #f7f7f8;
+          margin: 0 auto;
+          font-weight: 500;
+          border-radius: 360px;
+
+          &:lang(ar) {
+            width: 218px;
+          }
+        }
+      }
+    }
+
+    .jury {
+      h5 {
+        font-size: 24px;
+        font-weight: 700;
+        margin-bottom: 32px;
+      }
+
+      .videoCard {
+        height: 320px;
+        position: relative;
+        border-radius: 28px;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        .bg {
+          height: 100%;
+          width: 100%;
+          position: absolute;
+          z-index: 1;
+
+          .img {
+            height: 100%;
+            position: relative;
+          }
+        }
+
+        span {
+          position: relative;
+          z-index: 2;
+        }
+      }
+    }
+
+    @include small {
+      .jury ul {
+        width: 700px;
+      }
+    }
+  }
+
+  button {
+    height: 50px;
+    width: 200px;
+    justify-content: center;
+    background: $c-fth;
+    margin: 0 auto;
+    font-weight: 500;
+    border-radius: 360px;
+
+    &:lang(ar) {
+      width: 160px;
+    }
+
+    &.appBtn {
+      color: #fff;
+    }
+
+    &:not(.appBtn) {
+      img {
+        filter: invert(1);
+      }
+    }
+  }
+
+  @include dark-global {
+    .voteDetials {
+      p {
+        color: #d3d3d3;
+      }
+
+      .boxes .box {
+        background: #252525;
+      }
+
+      button {
+        background: #fff;
+        color: $c-fth;
+
+        img {
+          filter: invert(1);
+        }
+
+        &:not(.appBtn) {
+          background: #ffffff1a;
+          color: #fff;
+
+          img {
+            filter: invert(0);
+          }
+        }
+      }
+    }
+  }
+}

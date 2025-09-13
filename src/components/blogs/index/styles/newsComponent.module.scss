@@ -1,0 +1,121 @@
+@use "@/styles/_variables" as *;
+@use "@/styles/_mixins" as *;
+
+.newsComponent :global {
+  .ant-tabs {
+    .ant-tabs-nav {
+      margin-bottom: 38px;
+
+      .ant-tabs-nav-wrap {
+        .ant-tabs-nav-list {
+          gap: 24px;
+
+          .ant-tabs-tab {
+            margin: 0;
+            padding: 0;
+
+            .ant-tabs-tab-btn {
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              height: 35px;
+              width: 120px;
+              border: $b-s;
+              border-radius: 10px;
+              color: $c-f-s;
+
+              &:lang(ar) {
+                width: 100px;
+              }
+            }
+
+            &.ant-tabs-tab-active {
+              .ant-tabs-tab-btn {
+                border-color: $c-p;
+                color: $c-f-p;
+              }
+            }
+
+            &:first-of-type {
+              margin-inline-start: 110px;
+            }
+          }
+        }
+      }
+
+      .ant-tabs-ink-bar {
+        display: none;
+      }
+    }
+  }
+
+  .mainNews {
+    display: block;
+    height: 100%;
+    max-width: fit-content;
+    border: $b-p;
+    border-radius: 16px;
+    overflow: hidden;
+
+    .img {
+      height: 399px;
+      width: 816px;
+      max-width: 100%;
+      position: relative;
+    }
+
+    .info {
+      padding: 30px 12px 16px;
+
+      .title {
+        font-size: 20px;
+        font-weight: 600;
+        margin-bottom: 24px;
+      }
+
+      .dateSource {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+
+        span {
+          color: $c-f-s;
+        }
+      }
+    }
+  }
+
+  .resultSection {
+    & > div {
+      margin-bottom: 0;
+    }
+  }
+
+  @include dark-global {
+    .ant-tabs .ant-tabs-nav .ant-tabs-nav-wrap .ant-tabs-nav-list .ant-tabs-tab {
+      &.ant-tabs-tab-active {
+        .ant-tabs-tab-btn {
+          border: 1.2px solid #fff;
+          color: #fff;
+        }
+      }
+    }
+
+    .mainNews {
+      border: 1px solid #ffffff1a;
+
+      .info {
+        background: #252525;
+        color: #fff;
+      }
+    }
+
+    .radiusBtn {
+      background: #252525;
+
+      img {
+        filter: invert(1);
+      }
+    }
+  }
+}

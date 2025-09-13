@@ -1,0 +1,193 @@
+@use "@/styles/_variables" as *;
+@use "@/styles/_mixins" as *;
+
+.couponsfilterForm :global {
+  padding: 0px 50px 0px 16px;
+
+  .ant-form-item {
+    margin-bottom: 0;
+  }
+
+  .ant-radio-group {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    label {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin: 0;
+
+      span {
+        padding: 0;
+      }
+    }
+
+    .ant-radio-wrapper .ant-radio-inner {
+      border: 1.5px solid #d1d1db;
+      box-shadow: 0px 1px 2px 0px #1212170d;
+    }
+
+    .ant-radio-wrapper .ant-radio-checked .ant-radio-inner {
+      background-color: $c-f-p;
+      border: 1.5px solid $c-f-p;
+    }
+  }
+
+  .label {
+    display: block;
+    font-weight: 500;
+    padding: 0;
+    margin-bottom: 8px;
+  }
+
+  .withBorder {
+    padding-bottom: 24px;
+    margin-bottom: 24px;
+    border-bottom: $b-p;
+  }
+
+  input,
+  .ant-select {
+    height: 40px;
+    border-radius: 8px;
+  }
+
+  input {
+    border: $b-s;
+    box-shadow: 0px 1px 2px 0px #1212170d;
+  }
+
+  .ant-select-selector {
+    border: $b-s !important;
+    border-radius: 8px;
+    box-shadow: 0px 1px 2px 0px #1212170d;
+  }
+
+  .ant-select-selection-placeholder {
+    color: $c-f-s;
+  }
+
+  .ant-select-selection-item {
+    span {
+      &:first-of-type {
+        display: none;
+      }
+    }
+  }
+
+  .ant-slider {
+    display: flex;
+    align-items: center;
+    margin: 0;
+    padding: 0;
+
+    .ant-slider-rail,
+    .ant-slider-track {
+      height: 8px;
+      background: $c-f;
+      border-radius: 360px;
+    }
+
+    .ant-slider-track {
+      background: $c-fth;
+    }
+
+    .ant-slider-handle {
+      &::after {
+        height: 20px;
+        width: 20px;
+        top: -6px;
+        border: 1px solid $c-fth;
+        box-shadow: 0px 1px 2px 0px #1212170f;
+        outline: none;
+      }
+
+      &:hover {
+        &::after {
+          box-shadow: none;
+        }
+      }
+    }
+  }
+
+  .discountPercentage:last-of-type {
+    margin-inline-start: 10px;
+  }
+
+  .ant-checkbox-wrapper {
+    display: flex;
+    gap: 16px;
+
+    span {
+      padding: 0;
+    }
+  }
+
+  .actions {
+    margin-top: 48px;
+
+    button {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 50px;
+      width: 198px;
+      border-radius: 360px;
+      background: $c-fth;
+      font-weight: 500;
+      color: #fff;
+
+      &.clear {
+        background: transparent;
+        color: $c-f-p;
+        border: $b-s;
+        box-shadow: 0px 1px 2px 0px #1212170d;
+      }
+    }
+  }
+
+  @include dark-global {
+    label {
+      color: #fff;
+    }
+
+    .ant-radio-wrapper .ant-radio-inner,
+    .ant-radio-wrapper .ant-radio-checked .ant-radio-inner {
+      background-color: rgba(37, 37, 37, 1);
+      box-shadow: 0px 1px 2px 0px rgba(18, 18, 23, 0.05);
+      border-color: rgba(255, 255, 255, 0.3);
+    }
+
+    .ant-slider .ant-slider-track {
+      background: rgba(235, 235, 239, 1);
+    }
+
+    .ant-slider .ant-slider-rail {
+      background: rgba(26, 26, 32, 1);
+    }
+
+    .discountPercentage {
+      color: #fff;
+    }
+
+    .ant-select-selector {
+      background: rgba(37, 37, 37, 1);
+
+      .ant-select-selection-placeholder {
+        color: rgba(165, 165, 165, 1);
+      }
+
+      .ant-select-selection-item {
+        color: #fff;
+      }
+    }
+
+    button.clear {
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+  }
+}
